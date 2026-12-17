@@ -45,12 +45,10 @@ class loginsystem:
         otp = random.randint(100000, 999999)
 
         start_time = time.time()
-
+        end_time = time.time()
         print("Your OTP is:", otp)
 
         userotp = int(input("Enter OTP: "))
-
-        end_time = time.time()
 
         if end_time - start_time > 60:
             print("OTP expired!")
