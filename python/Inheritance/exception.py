@@ -24,11 +24,25 @@
 #else = executes when there is no excption 
 #finnally= executes each time whether there is exeption or not 
 
+# try:
+#     print(10/0)
+# except:
+#     print("something went wrong !")
+# else:
+#     print("when no exception occurs then only else block will execute ")
+# finally:
+#     print("is always executes if their is execution or not !")
+
+
+#custom raise 
+class pwdnotmatch(Exception):
+    pass
+
 try:
-    print(10/0)
-except:
-    print("something went wrong !")
-else:
-    print("when no exception occurs then only else block will execute ")
-finally:
-    print("is always executes if their is execution or not !")
+    if 1234==int(input("Enter yr pwd to check ")):
+        print("pwd match")
+    else:
+        raise pwdnotmatch("pwd not matched ")
+except pwdnotmatch as e:
+    print(e)
+    
