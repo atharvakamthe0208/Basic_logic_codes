@@ -18,28 +18,17 @@ cur.execute("""
 print("Table created")
 con.commit()
 
-# id=int(input("Enter your ID:"))
-# name=input("Enter Product name :")
-# pri=float(input("Enter product price :"))
-# qyt=int(input("Enter Quantity :"))
-# mfg = input("Enter manufacturing date (YYYY-MM-DD): ")
-# expiry = input("Enter expiry date (YYYY-MM-DD): ")
+id=int(input("Enter your ID:"))
+name=input("Enter Product name :")
+pri=float(input("Enter product price :"))
+qyt=int(input("Enter Quantity :"))
+mfg = input("Enter manufacturing date (YYYY-MM-DD): ")
+expiry = input("Enter expiry date (YYYY-MM-DD): ")
 
-# cur.execute("""
-#              insert into product(name,price,qty,mfg,exp)
-#     values(?,?,?,?,?)
-#  """,(name,pri,qyt,mfg,expiry))
-
-cur.executemany("""
-    INSERT INTO product(name, price, qty, mfg, exp)
-    VALUES (?, ?, ?, ?, ?)
-""", [
-    ("Milk", 60.50, 10, "2026-12-20", "2026-12-30"),
-    ("Rice", 80.00, 25, "2026-11-01", "2027-11-01"),
-    ("Sugar", 45.00, 15, "2026-10-15", "2027-10-15"),
-    ("Biscuits", 20.00, 50, "2026-12-01", "2027-06-01"),
-    ("Oil", 150.00, 12, "2026-09-01", "2027-09-01")
-])
+cur.execute("""
+             insert into product(name,price,qty,mfg,exp)
+    values(?,?,?,?,?)
+ """,(name,pri,qyt,mfg,expiry))
 
 print("Values inserted")
 con.commit()
@@ -64,4 +53,10 @@ data=cur.fetchall()
 print(data)
 
 
-#update the price of a particular product 
+#update the price of a particular product
+id2 = int(input("Enter ID to update: "))
+name1 = input("Enter new name: ") 
+cur.execute(""" 
+    update product set price=? where id=?
+
+""",(p,id1))
