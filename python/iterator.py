@@ -30,3 +30,51 @@ x=iter(data())
 print("hello ",next(x))
 print("How are you ",next(x))
 print("What are you doing ?",next(x))
+
+
+#Decorator
+
+def greet():
+    print("Hello !")
+
+def execute(func):
+    print("--------------")
+    func()
+    print("--------------")
+
+execute(greet)
+print()
+
+def my_decorator(func):
+    def wrapper():
+        print("Before.......")
+        func()
+        print("after........")
+    return wrapper
+
+op=my_decorator(greet)
+op()
+
+
+print()
+@my_decorator
+def xyz():
+    print("i am xyz")
+
+xyz()
+
+import time
+def calculate_time(func):
+    def wrapper():
+        start=time.time()
+        func()
+        end=time.time()
+        print("Time is :",end-start)
+    return wrapper
+
+@calculate_time
+def task():
+    time.sleep(3)
+    print("Task caclculated ")
+
+task()
